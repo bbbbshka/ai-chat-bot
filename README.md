@@ -1,6 +1,6 @@
 # AI Chat Bot
 
-Telegram-бот с ИИ-ассистентом на базе Claude (Anthropic).
+Telegram-бот с ИИ-ассистентом. Поддерживает любые OpenAI-совместимые API (freetheai.xyz, OpenRouter и др.).
 
 ## Возможности
 
@@ -35,7 +35,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
-nano .env  # заполни BOT_TOKEN, ANTHROPIC_API_KEY, ADMIN_IDS
+nano .env  # заполни BOT_TOKEN, API_KEY, ADMIN_IDS
 ```
 
 ## Запуск
@@ -78,9 +78,10 @@ sudo systemctl start ai-bot
 | Переменная | Обязательная | Описание |
 |---|---|---|
 | `BOT_TOKEN` | Да | Токен Telegram бота |
-| `ANTHROPIC_API_KEY` | Да | API-ключ Anthropic (Claude) |
+| `API_KEY` | Да | API-ключ провайдера |
 | `ADMIN_IDS` | Да | Telegram ID администраторов |
-| `MODEL_NAME` | Нет | Модель Claude (claude-sonnet-4-20250514) |
+| `API_BASE_URL` | Нет | URL API (https://api.freetheai.xyz/v1) |
+| `MODEL_NAME` | Нет | Модель (cat/claude-4-6-sonnet) |
 | `DEFAULT_DAILY_LIMIT` | Нет | Дневной лимит сообщений (50) |
 | `MAX_CONTEXT_MESSAGES` | Нет | Макс. сообщений в контексте (20) |
 | `SYSTEM_PROMPT` | Нет | Системный промпт для ИИ |
