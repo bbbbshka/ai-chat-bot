@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+data/
+*.db
+.idea/
+.vscode/
+sa-key.json
+*-key.json
