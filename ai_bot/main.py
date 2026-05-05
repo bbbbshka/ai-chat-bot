@@ -20,8 +20,8 @@ async def main() -> None:
     if not config.bot_token:
         logger.error("BOT_TOKEN is not set!")
         return
-    if not config.anthropic_api_key:
-        logger.error("ANTHROPIC_API_KEY is not set!")
+    if not config.api_key:
+        logger.error("API_KEY is not set!")
         return
 
     bot = Bot(

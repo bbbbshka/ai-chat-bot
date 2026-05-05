@@ -7,10 +7,10 @@ from dataclasses import dataclass, field
 @dataclass
 class Config:
     bot_token: str = ""
-    anthropic_api_key: str = ""
-    api_base_url: str = ""
+    api_key: str = ""
+    api_base_url: str = "https://api.freetheai.xyz/v1"
     admin_ids: list[int] = field(default_factory=list)
-    model_name: str = "claude-sonnet-4-20250514"
+    model_name: str = "cat/claude-4-6-sonnet"
     default_daily_limit: int = 50
     max_context_messages: int = 20
     db_path: str = "data/ai_bot.db"
@@ -30,10 +30,10 @@ def load_config() -> Config:
 
     return Config(
         bot_token=os.getenv("BOT_TOKEN", ""),
-        anthropic_api_key=os.getenv("ANTHROPIC_API_KEY", ""),
-        api_base_url=os.getenv("API_BASE_URL", ""),
+        api_key=os.getenv("API_KEY", ""),
+        api_base_url=os.getenv("API_BASE_URL", "https://api.freetheai.xyz/v1"),
         admin_ids=admin_ids,
-        model_name=os.getenv("MODEL_NAME", "claude-sonnet-4-20250514"),
+        model_name=os.getenv("MODEL_NAME", "cat/claude-4-6-sonnet"),
         default_daily_limit=int(os.getenv("DEFAULT_DAILY_LIMIT", "50")),
         max_context_messages=int(os.getenv("MAX_CONTEXT_MESSAGES", "20")),
         db_path=os.getenv("DB_PATH", "data/ai_bot.db"),

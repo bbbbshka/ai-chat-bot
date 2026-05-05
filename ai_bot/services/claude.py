@@ -1,8 +1,8 @@
-"""Claude (Anthropic) API client."""
+"""AI API client (OpenAI-compatible providers)."""
 
 import logging
 
-import anthropic
+from openai import AsyncOpenAI
 
 from ai_bot.config import config
 
@@ -37,24 +37,22 @@ async def ask_claude(
     messages: list[dict],
     role_name: str = "assistant",
 ) -> str:
-    """Send messages to Claude and return the response text."""
-    client_kwargs: dict = {"api_key": config.anthropic_api_key}
-    if config.api_base_url:
-        client_kwargs["base_url"] = config.api_base_url
-    client = anthropic.AsyncAnthropic(**client_kwargs)
+    """Send messages to AI and return the response text."""
+    client = AsyncOpenAI(
+        api_key=config.api_key,
+        base_url=config.api_base_url,
+    )
     system = get_system_prompt(role_name)
 
+    api_messages = [{"role": "system", "content": system}] + messages
+
     try:
-        response = await client.messages.create(
+        response = await client.chat.completions.create(
             model=config.model_name,
             max_tokens=4096,
-            system=system,
-            messages=messages,
+            messages=api_messages,
         )
-        return response.content[0].text
-    except anthropic.APIStatusError as exc:
-        logger.error("Claude API error: %s", exc)
-        return f"Ошибка API: {exc.message}"
-    except anthropic.APIConnectionError:
-        logger.error("Claude API connection error")
-        return "Не удалось подключиться к API. Попробуйте позже."
+        return response.choices[0].message.content or ""
+    except Exception as exc:
+        logger.error("AI API error: %s", exc)
+        return f"Ошибка API: {exc}"
