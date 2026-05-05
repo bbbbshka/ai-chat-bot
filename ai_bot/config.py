@@ -8,6 +8,7 @@ from dataclasses import dataclass, field
 class Config:
     bot_token: str = ""
     anthropic_api_key: str = ""
+    api_base_url: str = ""
     admin_ids: list[int] = field(default_factory=list)
     model_name: str = "claude-sonnet-4-20250514"
     default_daily_limit: int = 50
@@ -30,6 +31,7 @@ def load_config() -> Config:
     return Config(
         bot_token=os.getenv("BOT_TOKEN", ""),
         anthropic_api_key=os.getenv("ANTHROPIC_API_KEY", ""),
+        api_base_url=os.getenv("API_BASE_URL", ""),
         admin_ids=admin_ids,
         model_name=os.getenv("MODEL_NAME", "claude-sonnet-4-20250514"),
         default_daily_limit=int(os.getenv("DEFAULT_DAILY_LIMIT", "50")),

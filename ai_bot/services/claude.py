@@ -38,7 +38,10 @@ async def ask_claude(
     role_name: str = "assistant",
 ) -> str:
     """Send messages to Claude and return the response text."""
-    client = anthropic.AsyncAnthropic(api_key=config.anthropic_api_key)
+    client_kwargs: dict = {"api_key": config.anthropic_api_key}
+    if config.api_base_url:
+        client_kwargs["base_url"] = config.api_base_url
+    client = anthropic.AsyncAnthropic(**client_kwargs)
     system = get_system_prompt(role_name)
 
     try:
