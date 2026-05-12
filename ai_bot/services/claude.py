@@ -1,4 +1,4 @@
-"""AI API client (OpenAI-compatible providers)."""
+"""AI API client (OpenAI-compatible providers, default: Google Gemini)."""
 
 import logging
 
@@ -49,7 +49,7 @@ async def ask_claude(
     try:
         response = await client.chat.completions.create(
             model=config.model_name,
-            max_tokens=4096,
+            max_tokens=8192,
             messages=api_messages,
         )
         return response.choices[0].message.content or ""
